@@ -440,6 +440,11 @@ def folder_tree(repo, files: dict) -> str:
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == 'texts':
+        # The explanatory memoranda and the National Action Charter: see memorandum_charter.py.
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import memorandum_charter
+        sys.exit(memorandum_charter.main(sys.argv[2:]))
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo', type=Path)
     ap.add_argument('--cache', type=Path, required=True)
