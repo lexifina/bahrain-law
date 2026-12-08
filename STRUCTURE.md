@@ -13,6 +13,8 @@ amended instrument's file names them in its header.
 | `المراسيم/` | decrees (مرسوم) | `المراسيم/<السنة>/<رقم>.md` |
 | `القرارات/` | decisions of the Cabinet, ministers and public bodies | `القرارات/<الجهة>/<السنة>/<رقم>.md` |
 | `أحكام-المحكمة-الدستورية/` | judgments of the Constitutional Court | `أحكام-المحكمة-الدستورية/<السنة>/<رقم الدعوى>.md` |
+| `أحكام-محكمة-التمييز/` | judgments of the Court of Cassation, full text from the Supreme Judicial Council's collection (ahkam.sjc.bh); `<الدائرة>` is مدني, جنائي, تجاري, انتخابات or توحيد-المبادئ | `أحكام-محكمة-التمييز/<السنة>/<الدائرة>-<رقم الطعن>-<سنة الطعن>.md` |
+| `أحكام-المحاكم-التجارية/` | judgments in commercial disputes from 2020 (Lower Court, High Court, High Court of Appeal, BCDR, Court of Cassation), from the Supreme Judicial Council (ahkamtejaria.sjc.bh) | `أحكام-المحاكم-التجارية/<المحكمة>/<السنة>/<رقم الدعوى>.md` |
 | `الآراء-القانونية/` | legal opinions of the Legislation and Legal Opinion Commission, as it publishes them (heading and principle of each published passage) | `الآراء-القانونية/<السنة>/<رقم الرأي>.md` |
 | `legal-system/` | notes on the state and its institutions (English) | |
 | `data/`, `tools/`, `visualisations/`, `vulnerabilities/` | tables, scripts and reports about the record | |
@@ -31,3 +33,5 @@ Until 2026-11-26 the English Constitution was in `constitution/art-NNN.md`; it w
 `الدستور/الترجمة-الإنجليزية/art-NNN.md` in one commit (`data/paths.json`).
 
 Legal opinions: one file per opinion, one commit, dated by the issue date the Commission prints (`Kind: opinion`).
+
+Court decisions: one file per judgment, one commit, dated 12:00 Manama time on the day the judgment was given, as its own text states (`Kind: judgment`). Judgments on personal status (the Sharia chambers), family matters, minors, sexual offences, mental health or asylum, and judgments that print a personal (CPR) number, are not included.
