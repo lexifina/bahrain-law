@@ -16,5 +16,16 @@ request.
 
 The "legal-system" facts come from Wikidata (https://www.wikidata.org), released under CC0 1.0.
 
+Court decisions (أحكام-المحكمة-الدستورية/, أحكام-محكمة-التمييز/, أحكام-المحاكم-التجارية/): Constitutional Court judgments are the texts the Legislation and Legal Opinion
+Commission publishes (www.lloc.gov.bh/Legislation/HTM/CC...). Court of Cassation judgments are taken
+from the Supreme Judicial Council's collection of Court of Cassation judgments (ahkam.sjc.bh), and
+judgments in commercial disputes from the Council's commercial-judgments site (ahkamtejaria.sjc.bh),
+retrieved from December 2026. Article 4(2) of Law No. 22 of 2006, quoted above, excludes court
+judgments from copyright protection; the Council's site footer says "all rights reserved"; both are
+recorded here and the judgments are published only under the Article 4(2) exemption, as the courts
+published them (spacing normalised, wording unchanged). Judgments on personal status, family matters,
+minors, sexual offences, mental health or asylum, and judgments printing a personal (CPR) number, are
+not published. No court endorses this repository; any text will be withdrawn on request.
+
 Lexifina's own contributions (the arrangement of the history, the commit messages, the tables and the
 tools) are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
