@@ -11,11 +11,11 @@ The law of Bahrain as a git history: one file per provision, one commit per vers
 
 Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git history for every country's law: this is Bahrain's national law, which global-law reads at `bahrain/national/acts/`.
 
-**What is in it now:** Bahrain's legislation in Arabic from the Legislation and Legal Opinion Commission, 1971 to 2026: 542 laws, 797 decree-laws, 823 decrees, 489 royal and amiri orders and 9,298 decisions of the Cabinet, ministers and public bodies, each as issued; 401 legal opinions of the Commission; 82 Constitutional Court judgments, 7,530 Court of Cassation judgments and 24,821 judgments of the courts in commercial disputes (from the Supreme Judicial Council's sites); and the Constitution in the Commission's English translation. Beside them, `legal-system/` holds facts about the state from Wikidata; they are not law. [`STRUCTURE.md`](STRUCTURE.md) sets out the folders; [`REPRODUCE.md`](REPRODUCE.md) says how the first files were made.
+**What is in it now:** Bahrain's legislation in Arabic from the Legislation and Legal Opinion Commission, 1971 to 2026: 542 laws, 799 decree-laws, 823 decrees, 489 royal and amiri orders and 9,298 decisions of the Cabinet, ministers and public bodies, each as issued; 401 legal opinions of the Commission; 82 Constitutional Court judgments, 7,530 Court of Cassation judgments and 24,826 judgments of the courts in commercial disputes (from the Supreme Judicial Council's sites); and the Constitution in Arabic, in 4 versions (2002, 2012, 2017, 2018), with its explanatory memorandum and the National Action Charter, and in the Commission's English translation. Beside them, `legal-system/` holds facts about the state from Wikidata; they are not law. [`STRUCTURE.md`](STRUCTURE.md) sets out the folders; [`REPRODUCE.md`](REPRODUCE.md) says how the first files were made.
 
 Each instrument is one file (`القوانين/<year>/<number>.md`); the Constitution is a folder with one file per provision: `الدستور/الترجمة-الإنجليزية/art-001.md` is Article 1 and `الدستور/الترجمة-الإنجليزية/preamble.md` the preamble.
 
-The legislation is in Arabic, the official text, as the Commission publishes it. The Constitution is here only in the Commission's unofficial English translation; its Arabic text, which prevails, is not part of this record yet.
+The legislation is in Arabic, the official text, as the Commission publishes it. The Constitution is here in Arabic (`الدستور/النص-العربي/`), the text that prevails, and in the Commission's unofficial English translation (`الدستور/الترجمة-الإنجليزية/`).
 
 ## Questions as git commands
 
@@ -49,10 +49,11 @@ Opened in Claude Code, Cursor, VS Code or Codex, the clone also starts a local M
 
 Each commit is dated at noon, Asia/Bahrain, on the day the version took effect, and carries it in its `In-force:` trailer:
 
-- the Constitution's one version is dated 25 April 2025, the "Last updated" date of the Commission's page, as the oldest version available. The text is older: notes under 20 of its articles cite the amendments of 2012, 2017 and 2018. A date before 25 April 2025 gives no text;
+- the Arabic Constitution is dated by the day each text was issued: 14 February 2002, then the amendments of 2012, 2017 and 2018;
+- the English translation's one version is dated 25 April 2025, the "Last updated" date of the Commission's page, as the oldest version available. The text is older: notes under 20 of its articles cite the amendments of 2012, 2017 and 2018. A date before 25 April 2025 gives no text;
 - the Wikidata facts are dated 14 August 1971, the inception date Wikidata records for the state, and then 30 October 2026, the day they were retrieved, not a day anything was enacted.
 
-No version is credited to a law. The Constitution's version, and the first set of facts, are credited to the publisher, the Legislation and Legal Opinion Commission, as the "oldest version available" (`Kind: publisher`); the later facts to "Wikidata facts as retrieved 2026-10-30". The committer is Lexifina.
+The English translation's version, and the first set of facts, are credited to the publisher, the Legislation and Legal Opinion Commission, as the "oldest version available" (`Kind: publisher`); the later facts to "Wikidata facts as retrieved 2026-10-30". The committer is Lexifina.
 
 ## How it is checked
 
@@ -63,9 +64,8 @@ No version is credited to a law. The Constitution's version, and the first set o
 
 ## What it does not show
 
-- **Amendment history.** The Commission's page shows one text, so the amendments of 2012, 2017 and 2018 are in it but not as commits of their own, and no earlier text of the Constitution is here.
-- **The Arabic text**, which prevails over this English translation.
-- **Statutes, decree-laws, regulations and treaties.** None yet, and no catalogue of laws or treaty actions. They will be added only where Law No. 22 of 2006, Article 4(2), clearly covers them.
+- **Amendment history of the English translation.** The Commission's English page shows one text, so in English the amendments of 2012, 2017 and 2018 are in it but not as commits of their own (the Arabic Constitution has them as versions).
+- **Treaties.** None yet, and no catalogue of treaty actions. They will be added only where Law No. 22 of 2006, Article 4(2), clearly covers them.
 
 ## Sources
 
