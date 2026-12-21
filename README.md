@@ -1,39 +1,41 @@
-# Bahrain: law history in git
+# البحرين: تاريخ القانون في git
+
+**العربية** · **[Read it in English](README.en.md)**
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="data/effort-dark.svg">
-<img alt="Bahraini law in this repository: what it holds, changes by the year they took effect, completeness against the official sources, and the correctness of what is held" src="data/effort-light.svg" width="880">
+<img alt="القانون البحريني في هذا المستودع: ما يحتويه، والتعديلات بحسب سنة نفاذها، والاكتمال مقارنة بالمصادر الرسمية، وصحة ما يحتويه" src="data/effort-light.svg" width="880">
 </picture>
 
-The law of Bahrain as a git history: one file per provision, one commit per version on the day it took effect, and the act that made each change as the commit's author. `git blame` names the act behind every article; `git log` lists every change to an article; picking a date gives the text in force that day.
+قانون البحرين في صورة تاريخ git: ملف واحد لكل حكم، ورسالة إيداع (commit) واحدة لكل نسخة في يوم نفاذها، والتشريع الذي أحدث كل تغيير مؤلفًا للإيداع. يذكر `git blame` التشريع الذي يقف وراء كل مادة؛ ويعرض `git log` كل تغيير طرأ على مادة؛ واختيار تاريخ يعطي النص النافذ في ذلك اليوم.
 
-Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git history for every country's law: this is Bahrain's national law, which global-law reads at `bahrain/national/acts/`.
+جزء من [lexifina/global-law](https://github.com/lexifina/global-law)، تاريخ git واحد لقانون كل دولة: هذا هو القانون الوطني للبحرين، الذي يقرؤه global-law في `bahrain/national/acts/`.
 
-**What is in it now:** Bahrain's legislation in Arabic from the Legislation and Legal Opinion Commission, 1971 to 2026: 542 laws, 797 decree-laws, 823 decrees, 489 royal and amiri orders and 9,298 decisions of the Cabinet, ministers and public bodies, each as issued; 401 legal opinions of the Commission; 82 Constitutional Court judgments, 7,530 Court of Cassation judgments and 24,821 judgments of the courts in commercial disputes (from the Supreme Judicial Council's sites); and the Constitution in the Commission's English translation. Beside them, `legal-system/` holds facts about the state from Wikidata; they are not law. [`STRUCTURE.md`](STRUCTURE.md) sets out the folders; [`REPRODUCE.md`](REPRODUCE.md) says how the first files were made.
+**ما يحتويه الآن:** تشريعات البحرين باللغة العربية من هيئة التشريع والرأي القانوني، من 1971 إلى 2026: 542 قانونًا، و797 مرسومًا بقانون، و823 مرسومًا، و489 أمرًا ملكيًا وأميريًا، و9,298 قرارًا لمجلس الوزراء والوزراء والهيئات العامة، كلٌّ كما صدر؛ و401 رأي قانوني للهيئة؛ و82 حكمًا للمحكمة الدستورية، و7,530 حكمًا لمحكمة التمييز، و24,821 حكمًا للمحاكم في المنازعات التجارية (من مواقع المجلس الأعلى للقضاء)؛ والدستور في الترجمة الإنجليزية للهيئة. وإلى جانبها، يحتوي `legal-system/` على حقائق عن الدولة من Wikidata، وهي ليست قانونًا. يبيّن [`STRUCTURE.md`](STRUCTURE.md) المجلدات، ويشرح [`REPRODUCE.md`](REPRODUCE.md) كيف صُنعت الملفات الأولى.
 
-Each instrument is one file (`القوانين/<year>/<number>.md`); the Constitution is a folder with one file per provision: `الدستور/الترجمة-الإنجليزية/art-001.md` is Article 1 and `الدستور/الترجمة-الإنجليزية/preamble.md` the preamble.
+كل أداة تشريعية ملف واحد (`القوانين/<السنة>/<الرقم>.md`)؛ والدستور مجلد بملف واحد لكل حكم: `الدستور/الترجمة-الإنجليزية/art-001.md` هو المادة 1، و`الدستور/الترجمة-الإنجليزية/preamble.md` هو الديباجة.
 
-The legislation is in Arabic, the official text, as the Commission publishes it. The Constitution is here only in the Commission's unofficial English translation; its Arabic text, which prevails, is not part of this record yet.
+التشريعات باللغة العربية، وهي النص الرسمي، كما تنشرها الهيئة. أما الدستور فهو هنا فقط في الترجمة الإنجليزية غير الرسمية للهيئة؛ ونصه العربي، وهو الذي يُعتد به، ليس جزءًا من هذا السجل بعد.
 
-## Questions as git commands
+## الأسئلة في صورة أوامر git
 
-| Question | Command |
+| السؤال | الأمر |
 | --- | --- |
-| Every change to Article 1 of the Constitution | `git log -p --word-diff -- constitution/art-001.md` |
-| Which act wrote each line of Article 1? | `git blame constitution/art-001.md` |
-| Every version of the Constitution, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- constitution ":^constitution/README.md"` |
-| Article 1 as in force on 1 January 2026 | `python tools/on.py 2026-01-01 constitution art-001` |
+| كل تغيير في المادة 1 من الدستور | `git log -p --word-diff -- constitution/art-001.md` |
+| أي تشريع كتب كل سطر من المادة 1؟ | `git blame constitution/art-001.md` |
+| كل نسخة من الدستور، مع يوم نفاذ كل منها | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- constitution ":^constitution/README.md"` |
+| المادة 1 كما كانت نافذة في 1 يناير 2026 | `python tools/on.py 2026-01-01 constitution art-001` |
 
-**Outside git**, we also host this record publicly, for free:
+**خارج git** نستضيف هذا السجل أيضًا للعموم، مجانًا:
 
-- **[Ask Claude about Bahraini law](https://global-law.lexifina.com/v1/try_claude?country=bahrain)**: opens Claude with a first question ready.
-- **[Ask ChatGPT](https://global-law.lexifina.com/v1/try_chatgpt?country=bahrain)**: the same question in ChatGPT.
-- **[Search Bahraini law on our site](https://lexifina.com/law?country=bahrain&q=freedom+of+opinion)**: a search for "freedom of opinion", with each provision's text and its versions, no account needed.
-- **[Developer REST API](https://global-law.lexifina.com/v1/search_law?query=freedom+of+opinion&jurisdiction=bahrain)**: the same search as JSON, with no key. See the [documentation here](https://lexifina.com/api/global-law).
+- **[اسأل Claude عن القانون البحريني](https://global-law.lexifina.com/v1/try_claude?country=bahrain)**: يفتح Claude وفيه سؤال أول جاهز.
+- **[اسأل ChatGPT](https://global-law.lexifina.com/v1/try_chatgpt?country=bahrain)**: السؤال نفسه في ChatGPT.
+- **[ابحث في القانون البحريني على موقعنا](https://lexifina.com/law?country=bahrain&q=freedom+of+opinion)**: بحث عن "حرية الرأي"، مع نص كل حكم ونسخه، دون حاجة إلى حساب.
+- **[واجهة REST للمطورين](https://global-law.lexifina.com/v1/search_law?query=freedom+of+opinion&jurisdiction=bahrain)**: البحث نفسه بصيغة JSON، دون مفتاح. انظر [التوثيق هنا](https://lexifina.com/api/global-law).
 
-Both assistants read the record through the free Global law connector (MCP, `https://global-law.lexifina.com/mcp`); the first time, the chat gives you the link that adds it. Ask in English.
+يقرأ كلا المساعدَين السجل عبر موصل Global law المجاني (MCP، `https://global-law.lexifina.com/mcp`)؛ وفي المرة الأولى تعطيك المحادثة الرابط الذي يضيفه. اسأل بالإنجليزية.
 
-**Host it yourself easily.** All it takes is git and Python, and the tools run on your machine:
+**استضفه بنفسك بسهولة.** كل ما يلزم هو git وPython، والأدوات تعمل على جهازك:
 
 ```sh
 git clone --depth 1 https://github.com/lexifina/global-law && cd global-law
@@ -41,54 +43,54 @@ python3 tools/countries.py add bahrain/national/acts
 python3 tools/law.py show 2026-01-01 bahrain/national/acts/constitution/art-001.md
 ```
 
-Opened in Claude Code, Cursor, VS Code or Codex, the clone also starts a local MCP server with the same tools ([MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md)).
+عند فتح النسخة في Claude Code أو Cursor أو VS Code أو Codex، تشغّل أيضًا خادم MCP محليًا بالأدوات نفسها ([MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md)).
 
-## Dates
+## التواريخ
 
-Each commit is dated at noon, Asia/Bahrain, on the day the version took effect, and carries it in its `In-force:` trailer:
+كل إيداع مؤرخ عند الظهر بتوقيت آسيا/البحرين، في يوم نفاذ النسخة، ويحمل ذلك اليوم في ذيل `In-force:`:
 
-- the Constitution's one version is dated 25 April 2025, the "Last updated" date of the Commission's page, as the oldest version available. The text is older: notes under 20 of its articles cite the amendments of 2012, 2017 and 2018. A date before 25 April 2025 gives no text;
-- the Wikidata facts are dated 14 August 1971, the inception date Wikidata records for the state, and then 30 October 2026, the day they were retrieved, not a day anything was enacted.
+- النسخة الوحيدة من الدستور مؤرخة في 25 أبريل 2025، وهو تاريخ "آخر تحديث" لصفحة الهيئة، بوصفها أقدم نسخة متاحة. والنص أقدم من ذلك: فالملاحظات تحت 20 من مواده تشير إلى تعديلات 2012 و2017 و2018. ولا يعطي أي تاريخ قبل 25 أبريل 2025 نصًا؛
+- حقائق Wikidata مؤرخة في 14 أغسطس 1971، وهو تاريخ النشأة الذي يسجله Wikidata للدولة، ثم في 30 أكتوبر 2026، يوم استرجاعها، وليس يومًا صدر فيه أي شيء.
 
-No version is credited to a law. The Constitution's version, and the first set of facts, are credited to the publisher, the Legislation and Legal Opinion Commission, as the "oldest version available" (`Kind: publisher`); the later facts to "Wikidata facts as retrieved 2026-10-30". The committer is Lexifina.
+لا تُنسب أي نسخة إلى قانون. فنسخة الدستور، والمجموعة الأولى من الحقائق، منسوبة إلى الناشر، هيئة التشريع والرأي القانوني، بوصفها "أقدم نسخة متاحة" (`Kind: publisher`)؛ والحقائق اللاحقة إلى "Wikidata facts as retrieved 2026-10-30". والمودِع (committer) هو Lexifina.
 
-## How it is checked
+## كيف يُتحقق منه
 
-- `tools/check_repo.py` reads every version back from git on the day it took effect and on the day before and compares it with the corpus, whose hash is in `data/corpus.sha256`; it also checks that every commit's trailers parse, that `main` has no merge commits and that no commit is dated in the future.
-- `tools/build.py` writes the history from that one corpus file, and the same corpus gives the same commit hashes. [`REPRODUCE.md`](REPRODUCE.md) records that the checks were not yet run for this build and that no second build has been compared.
-- The sha256 of the page the Constitution was parsed from is in `data/versions.json`. The page's footnote markers are dropped; its amendment notes are kept below a line at the end of the articles they concern.
-- [vulnerabilities/](vulnerabilities/): possible drafting mistakes in this law, found by global-law's detectors and checked by hand. Not run yet.
+- يقرأ `tools/check_repo.py` كل نسخة من git في يوم نفاذها وفي اليوم السابق له ويقارنها بالمدوّنة، التي توجد بصمتها في `data/corpus.sha256`؛ ويتحقق أيضًا من أن ذيول كل إيداع تُقرأ، وأن `main` لا يحتوي إيداعات دمج، وأن لا إيداع مؤرخ في المستقبل.
+- يكتب `tools/build.py` التاريخ من ملف المدوّنة الواحد هذا، والمدوّنة نفسها تعطي بصمات الإيداع نفسها. ويسجل [`REPRODUCE.md`](REPRODUCE.md) أن عمليات التحقق لم تُشغَّل بعد لهذا البناء وأنه لم تُقارَن أي نسخة بناء ثانية.
+- بصمة sha256 للصفحة التي استُخرج منها الدستور موجودة في `data/versions.json`. أُسقطت علامات الحواشي في الصفحة؛ وحُفظت ملاحظات التعديل تحت خط في نهاية المواد التي تخصها.
+- [vulnerabilities/](vulnerabilities/): أخطاء صياغة محتملة في هذا القانون، وجدتها كواشف global-law وتُحقِّق منها يدويًا. لم يُشغَّل بعد.
 
-## What it does not show
+## ما لا يبيّنه
 
-- **Amendment history.** The Commission's page shows one text, so the amendments of 2012, 2017 and 2018 are in it but not as commits of their own, and no earlier text of the Constitution is here.
-- **The Arabic text**, which prevails over this English translation.
-- **Statutes, decree-laws, regulations and treaties.** None yet, and no catalogue of laws or treaty actions. They will be added only where Law No. 22 of 2006, Article 4(2), clearly covers them.
+- **تاريخ التعديلات.** تعرض صفحة الهيئة نصًا واحدًا، فتعديلات 2012 و2017 و2018 موجودة فيه ولكن ليس كإيداعات مستقلة، ولا يوجد هنا أي نص سابق للدستور.
+- **النص العربي**، الذي يُعتد به على هذه الترجمة الإنجليزية.
+- **القوانين والمراسيم بقوانين واللوائح والمعاهدات.** لا شيء منها بعد، ولا فهرس للقوانين أو لإجراءات المعاهدات. ولن تُضاف إلا حيث تشملها بوضوح المادة 4(2) من القانون رقم 22 لسنة 2006.
 
-## Sources
+## المصادر
 
-| Source | Kind | Past versions | Notes |
+| المصدر | النوع | النسخ السابقة | ملاحظات |
 | --- | --- | --- | --- |
-| [Legislation and Legal Opinion Commission](https://www.lloc.gov.bh/en/page/The%20Constitution%20of%20the%20Kingdom%20of%20Bahrain) | Official site: the Constitution as amended, in English | no, one text | Page "Last updated 25-April-2025", read on 30 October 2026; marked an unofficial translation, the Arabic text prevails |
-| [Wikidata](https://www.wikidata.org/wiki/Q398) | Facts about the state (CC0), not law | as read | Read on 30 October 2026 |
+| [هيئة التشريع والرأي القانوني](https://www.lloc.gov.bh/en/page/The%20Constitution%20of%20the%20Kingdom%20of%20Bahrain) | الموقع الرسمي: الدستور معدلًا، بالإنجليزية | لا، نص واحد | صفحة "آخر تحديث 25-أبريل-2025"، قُرئت في 30 أكتوبر 2026؛ موسومة بأنها ترجمة غير رسمية، والنص العربي هو المعتمد |
+| [Wikidata](https://www.wikidata.org/wiki/Q398) | حقائق عن الدولة (CC0)، ليست قانونًا | كما قُرئت | قُرئت في 30 أكتوبر 2026 |
 
-## Licence
+## الترخيص
 
-See [`LICENSE`](LICENSE). Legislative Decree (Law) No. 22 of 2006, Article 4(2), excludes statutes and all official documents from copyright protection, while the Commission's site terms reserve rights in its content; the text is published only under the Article 4(2) exemption and will be withdrawn on request. The Wikidata facts are CC0 1.0, and so are Lexifina's history, commit messages, tables and tools.
+انظر [`LICENSE`](LICENSE). تستثني المادة 4(2) من المرسوم بقانون رقم 22 لسنة 2006 القوانين وجميع الوثائق الرسمية من حماية حق المؤلف، في حين تحفظ شروط موقع الهيئة الحقوق في محتواه؛ والنص منشور فقط بموجب استثناء المادة 4(2) وسيُسحب عند الطلب. حقائق Wikidata مرخصة بـ CC0 1.0، وكذلك تاريخ Lexifina ورسائل الإيداع والجداول والأدوات.
 
-No AI model wrote, translated or corrected legal text; the scripts were written by an AI model (see [`REPRODUCE.md`](REPRODUCE.md)).
+لم يكتب أي نموذج ذكاء اصطناعي نصًا قانونيًا أو يترجمه أو يصححه؛ أما البرامج النصية فقد كتبها نموذج ذكاء اصطناعي (انظر [`REPRODUCE.md`](REPRODUCE.md)).
 
-## Visualisations
+## الرسوم البيانية
 
-- [visualisations/](visualisations/): charts drawn from this repository. Not drawn yet.
+- [visualisations/](visualisations/): رسوم بيانية مستمدة من هذا المستودع. لم تُرسم بعد.
 
-## More
+## المزيد
 
-From [lexifina/global-law](https://github.com/lexifina/global-law):
+من [lexifina/global-law](https://github.com/lexifina/global-law):
 
-- [FEATURES.md](https://github.com/lexifina/global-law/blob/main/FEATURES.md): every feature, and what every corpus must support (`git blame`, `law.py`, the MCP tools)
-- [FAQ.md](https://github.com/lexifina/global-law/blob/main/FAQ.md): questions and answers · [CONTRIBUTING.md](https://github.com/lexifina/global-law/blob/main/CONTRIBUTING.md): proposing changes · [MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md): the MCP server · [REPRODUCE.md](https://github.com/lexifina/global-law/blob/main/REPRODUCE.md): how it was built · [CHANGELOG.md](https://github.com/lexifina/global-law/blob/main/CHANGELOG.md)
-- [FRESHNESS.md](https://github.com/lexifina/global-law/blob/main/FRESHNESS.md): how current each corpus is · [Monitoring](https://github.com/lexifina/global-law/tree/main/monitoring): whether updates are running · [WATCHING.md](https://github.com/lexifina/global-law/blob/main/WATCHING.md): how each official source is watched for changes
-- [performance/](https://github.com/lexifina/global-law/tree/main/performance): how fast the tools are, measured
-- [visualisations/](https://github.com/lexifina/global-law/tree/main/visualisations): charts and bridges across the world's law
-- [Vulnerabilities](https://github.com/lexifina/global-law/tree/main/vulnerabilities): mistakes in legislation as published
+- [FEATURES.md](https://github.com/lexifina/global-law/blob/main/FEATURES.md): كل ميزة، وما يجب أن تدعمه كل مدوّنة (`git blame`، `law.py`، أدوات MCP)
+- [FAQ.md](https://github.com/lexifina/global-law/blob/main/FAQ.md): أسئلة وأجوبة · [CONTRIBUTING.md](https://github.com/lexifina/global-law/blob/main/CONTRIBUTING.md): اقتراح التغييرات · [MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md): خادم MCP · [REPRODUCE.md](https://github.com/lexifina/global-law/blob/main/REPRODUCE.md): كيف بُني · [CHANGELOG.md](https://github.com/lexifina/global-law/blob/main/CHANGELOG.md)
+- [FRESHNESS.md](https://github.com/lexifina/global-law/blob/main/FRESHNESS.md): مدى حداثة كل مدوّنة · [Monitoring](https://github.com/lexifina/global-law/tree/main/monitoring): هل التحديثات تعمل · [WATCHING.md](https://github.com/lexifina/global-law/blob/main/WATCHING.md): كيف يُراقَب كل مصدر رسمي بحثًا عن تغييرات
+- [performance/](https://github.com/lexifina/global-law/tree/main/performance): سرعة الأدوات، مقيسة
+- [visualisations/](https://github.com/lexifina/global-law/tree/main/visualisations): رسوم بيانية وجسور عبر قوانين العالم
+- [Vulnerabilities](https://github.com/lexifina/global-law/tree/main/vulnerabilities): أخطاء في التشريعات كما نُشرت
